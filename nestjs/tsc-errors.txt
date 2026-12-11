@@ -1,0 +1,9 @@
+﻿src/app.module.ts(5,32): error TS2307: Cannot find module '@nestjs/schedule' or its corresponding type declarations.
+src/modules/srm/ai-alert.service.ts(3,22): error TS2307: Cannot find module '@nestjs/schedule' or its corresponding type declarations.
+src/modules/srm/import-export.service.ts(286,11): error TS2769: No overload matches this call.
+  Overload 1 of 4, '(entities: DeepPartial<SrmImportError>[], options?: SaveOptions): Promise<(DeepPartial<SrmImportError> & SrmImportError)[]>', gave the following error.
+    Argument of type 'SrmImportError[][]' is not assignable to parameter of type 'DeepPartial<SrmImportError>[]'.
+      Type 'SrmImportError[]' is not assignable to type 'DeepPartial<SrmImportError>'.
+  Overload 2 of 4, '(entity: DeepPartial<SrmImportError>, options?: SaveOptions): Promise<DeepPartial<SrmImportError> & SrmImportError>', gave the following error.
+    Argument of type 'SrmImportError[][]' is not assignable to parameter of type 'DeepPartial<SrmImportError>'.
+src/modules/srm/schedule.service.ts(2,38): error TS2307: Cannot find module '@nestjs/schedule' or its corresponding type declarations.

@@ -1,0 +1,647 @@
+﻿
+> srm-nestjs@1.0.0 build
+> nest build
+
+npm.cmd : [96msrc/app.module.ts[0m:[93m5[0m:[93m32[0m - [91merror[0m[90m TS2307: [0mCannot find module '@nest
+js/schedule' or its corresponding type declarations.
+所在位置 行:627 字符: 36
++ cd "g:\程序开发\智能采购SRM系统\srm\nestjs"; npm.cmd run build 2>&1 | Out-File  ...
++                                    ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([96msrc/app.mo...e declarations.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[7m5[0m import { ScheduleModule } from '@nestjs/schedule';
+[7m [0m [91m                               ~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/auth/auth.service.ts[0m:[93m261[0m:[93m1[0m - [91merror[0m[90m TS1068: [0mUnexpected token. A
+ constructor, method, accessor, or property was expected.
+
+[7m261[0m function LessThanNow() {
+[7m   [0m [91m~~~~~~~~[0m
+[96msrc/modules/auth/password-policy.service.ts[0m:[93m13[0m:[93m39[0m - [91merror[0m[90m TS2307: [0mCannot f
+ind module '../modules/srm/entities/srm-password-reset-token.entity' or its corresponding type declarations.
+
+[7m13[0m import { SrmPasswordResetToken } from '../modules/srm/entities/srm-password-reset-token.entity';
+[7m  [0m [91m                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/ai-alert.service.ts[0m:[93m3[0m:[93m22[0m - [91merror[0m[90m TS2307: [0mCannot find modul
+e '@nestjs/schedule' or its corresponding type declarations.
+
+[7m3[0m import { Cron } from '@nestjs/schedule';
+[7m [0m [91m                     ~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/entities/srm-ai-alert.entity.ts[0m:[93m70[0m:[93m4[0m - [91merror[0m[90m TS2304: [0mCanno
+t find name 'DeleteDateColumn'.
+
+[7m70[0m   @DeleteDateColumn({ name: 'deleted', type: 'datetime', nullable: true })
+[7m  [0m [91m   ~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/entities/srm-supplier-account.entity.ts[0m:[93m55[0m:[93m4[0m - [91merror[0m[90m TS2304: 
+[0mCannot find name 'UpdateDateColumn'.
+
+[7m55[0m   @UpdateDateColumn({ name: 'update_time' })
+[7m  [0m [91m   ~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/entities/srm-supplier-account.entity.ts[0m:[93m58[0m:[93m4[0m - [91merror[0m[90m TS2304: 
+[0mCannot find name 'DeleteDateColumn'.
+
+[7m58[0m   @DeleteDateColumn({ name: 'deleted', type: 'datetime', nullable: true })
+[7m  [0m [91m   ~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/feature-flag.service.ts[0m:[93m5[0m:[93m32[0m - [91merror[0m[90m TS2307: [0mCannot find m
+odule '../modules/srm/entities/srm-feature-flag.entity' or its corresponding type declarations.
+
+[7m5[0m import { SrmFeatureFlag } from '../modules/srm/entities/srm-feature-flag.entity';
+[7m [0m [91m                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/feature-flag.service.ts[0m:[93m6[0m:[93m35[0m - [91merror[0m[90m TS2307: [0mCannot find m
+odule '../modules/srm/entities/srm-release-version.entity' or its corresponding type declarations.
+
+[7m6[0m import { SrmReleaseVersion } from '../modules/srm/entities/srm-release-version.entity';
+[7m [0m [91m                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m9[0m:[93m25[0m - [91merror[0m[90m TS2307: [0mCannot find mo
+dule '../modules/system/entities/sys-user.entity' or its corresponding type declarations.
+
+[7m9[0m import { SysUser } from '../modules/system/entities/sys-user.entity';
+[7m [0m [91m                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m10[0m:[93m25[0m - [91merror[0m[90m TS2307: [0mCannot find m
+odule '../modules/system/entities/sys-role.entity' or its corresponding type declarations.
+
+[7m10[0m import { SysRole } from '../modules/system/entities/sys-role.entity';
+[7m  [0m [91m                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m11[0m:[93m29[0m - [91merror[0m[90m TS2307: [0mCannot find m
+odule '../modules/system/entities/sys-user-role.entity' or its corresponding type declarations.
+
+[7m11[0m import { SysUserRole } from '../modules/system/entities/sys-user-role.entity';
+[7m  [0m [91m                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m12[0m:[93m29[0m - [91merror[0m[90m TS2307: [0mCannot find m
+odule '../modules/system/entities/sys-role-menu.entity' or its corresponding type declarations.
+
+[7m12[0m import { SysRoleMenu } from '../modules/system/entities/sys-role-menu.entity';
+[7m  [0m [91m                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m300[0m:[93m32[0m - [91merror[0m[90m TS2339: [0mProperty 'lo
+adContext' does not exist on type 'FlowEngineService'.
+
+[7m300[0m     const context = await this.loadContext(instance);
+[7m   [0m [91m                               ~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m343[0m:[93m18[0m - [91merror[0m[90m TS2339: [0mProperty 'no
+tifySubmitter' does not exist on type 'FlowEngineService'.
+
+[7m343[0m       await this.notifySubmitter(instance, 'APPROVED', opinion);
+[7m   [0m [91m                 ~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m447[0m:[93m16[0m - [91merror[0m[90m TS2339: [0mProperty 'no
+tifySubmitter' does not exist on type 'FlowEngineService'.
+
+[7m447[0m     await this.notifySubmitter(instance, 'REJECTED', opinion);
+[7m   [0m [91m               ~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m496[0m:[93m32[0m - [91merror[0m[90m TS2339: [0mProperty 'lo
+adContext' does not exist on type 'FlowEngineService'.
+
+[7m496[0m     const context = await this.loadContext(instance);
+[7m   [0m [91m                               ~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m578[0m:[93m17[0m - [91merror[0m[90m TS2339: [0mProperty 'ta
+skDetail' does not exist on type 'FlowEngineService'.
+
+[7m578[0m     return this.taskDetail(task.instanceId);
+[7m   [0m [91m                ~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m637[0m:[93m17[0m - [91merror[0m[90m TS2339: [0mProperty 'ta
+skDetail' does not exist on type 'FlowEngineService'.
+
+[7m637[0m     return this.taskDetail(task.instanceId);
+[7m   [0m [91m                ~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m682[0m:[93m27[0m - [91merror[0m[90m TS18004: [0mNo value ex
+ists in scope for the shorthand property 'total'. Either declare one or provide an initializer.
+
+[7m682[0m     return { list: tasks, total, page, pageSize };
+[7m   [0m [91m                          ~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m697[0m:[93m27[0m - [91merror[0m[90m TS18004: [0mNo value ex
+ists in scope for the shorthand property 'total'. Either declare one or provide an initializer.
+
+[7m697[0m     return { list: tasks, total, page, pageSize };
+[7m   [0m [91m                          ~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m898[0m:[93m7[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m898[0m       case 'AMOUNT':
+[7m   [0m [91m      ~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m898[0m:[93m20[0m - [91merror[0m[90m TS1005: [0m';' expected
+.
+
+[7m898[0m       case 'AMOUNT':
+[7m   [0m [91m                   ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m905[0m:[93m7[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m905[0m       default:
+[7m   [0m [91m      ~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m906[0m:[93m9[0m - [91merror[0m[90m TS2304: [0mCannot find n
+ame 'return'.
+
+[7m906[0m         return [];
+[7m   [0m [91m        ~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m908[0m:[93m3[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m908[0m   }
+[7m   [0m [91m  ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m911[0m:[93m3[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m911[0m   private async loadContext(instance: SrmFlowInstance) {
+[7m   [0m [91m  ~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m911[0m:[93m11[0m - [91merror[0m[90m TS1434: [0mUnexpected k
+eyword or identifier.
+
+[7m911[0m   private async loadContext(instance: SrmFlowInstance) {
+[7m   [0m [91m          ~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m911[0m:[93m11[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'async'.
+
+[7m911[0m   private async loadContext(instance: SrmFlowInstance) {
+[7m   [0m [91m          ~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m911[0m:[93m17[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'loadContext'.
+
+[7m911[0m   private async loadContext(instance: SrmFlowInstance) {
+[7m   [0m [91m                ~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m911[0m:[93m29[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m911[0m   private async loadContext(instance: SrmFlowInstance) {
+[7m   [0m [91m                            ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m911[0m:[93m37[0m - [91merror[0m[90m TS1005: [0m',' expected
+.
+
+[7m911[0m   private async loadContext(instance: SrmFlowInstance) {
+[7m   [0m [91m                                    ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m911[0m:[93m56[0m - [91merror[0m[90m TS1005: [0m';' expected
+.
+
+[7m911[0m   private async loadContext(instance: SrmFlowInstance) {
+[7m   [0m [91m                                                       ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m913[0m:[93m30[0m - [91merror[0m[90m TS2532: [0mObject is po
+ssibly 'undefined'.
+
+[7m913[0m     const supplierId = await this.findSupplierId(instance);
+[7m   [0m [91m                             ~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m913[0m:[93m50[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m913[0m     const supplierId = await this.findSupplierId(instance);
+[7m   [0m [91m                                                 ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m3[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m  ~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m11[0m - [91merror[0m[90m TS1434: [0mUnexpected k
+eyword or identifier.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m          ~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m11[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'async'.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m          ~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m17[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'findSupplierId'.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m                ~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m32[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m                               ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m40[0m - [91merror[0m[90m TS1005: [0m',' expected
+.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m                                       ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m58[0m - [91merror[0m[90m TS1005: [0m';' expected
+.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m                                                         ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m60[0m - [91merror[0m[90m TS2447: [0mThe '|' oper
+ator is not allowed for boolean types. Consider using '||' instead.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[7m919[0m     try {
+[7m   [0m [91m~~~~~~~~~[0m
+[7m920[0m       switch (instance.bizType) {
+[7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m68[0m - [91merror[0m[90m TS2693: [0m'number' onl
+y refers to a type, but is being used as a value here.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m                                                                   ~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m918[0m:[93m77[0m - [91merror[0m[90m TS18050: [0mThe value '
+undefined' cannot be used here.
+
+[7m918[0m   private async findSupplierId(instance: SrmFlowInstance): Promise<number | undefined> {
+[7m   [0m [91m                                                                            ~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m919[0m:[93m9[0m - [91merror[0m[90m TS1005: [0m':' expected.
+
+[7m919[0m     try {
+[7m   [0m [91m        ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m920[0m:[93m23[0m - [91merror[0m[90m TS1005: [0m',' expected
+.
+
+[7m920[0m       switch (instance.bizType) {
+[7m   [0m [91m                      ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m920[0m:[93m31[0m - [91merror[0m[90m TS1005: [0m',' expected
+.
+
+[7m920[0m       switch (instance.bizType) {
+[7m   [0m [91m                              ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m920[0m:[93m33[0m - [91merror[0m[90m TS1136: [0mProperty ass
+ignment expected.
+
+[7m920[0m       switch (instance.bizType) {
+[7m   [0m [91m                                ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m921[0m:[93m9[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m921[0m         case 'ORDER': {
+[7m   [0m [91m        ~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m921[0m:[93m21[0m - [91merror[0m[90m TS1005: [0m';' expected
+.
+
+[7m921[0m         case 'ORDER': {
+[7m   [0m [91m                    ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m922[0m:[93m34[0m - [91merror[0m[90m TS2532: [0mObject is po
+ssibly 'undefined'.
+
+[7m922[0m           const row: any = await this.dataSource.query(
+[7m   [0m [91m                                 ~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m924[0m:[93m14[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m924[0m             [instance.bizId],
+[7m   [0m [91m             ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m928[0m:[93m9[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m928[0m         case 'CONTRACT': {
+[7m   [0m [91m        ~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m928[0m:[93m24[0m - [91merror[0m[90m TS1005: [0m';' expected
+.
+
+[7m928[0m         case 'CONTRACT': {
+[7m   [0m [91m                       ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m929[0m:[93m34[0m - [91merror[0m[90m TS2532: [0mObject is po
+ssibly 'undefined'.
+
+[7m929[0m           const row: any = await this.dataSource.query(
+[7m   [0m [91m                                 ~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m931[0m:[93m14[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m931[0m             [instance.bizId],
+[7m   [0m [91m             ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m935[0m:[93m9[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m935[0m         case 'INQUIRY': {
+[7m   [0m [91m        ~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m935[0m:[93m23[0m - [91merror[0m[90m TS1005: [0m';' expected
+.
+
+[7m935[0m         case 'INQUIRY': {
+[7m   [0m [91m                      ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m936[0m:[93m34[0m - [91merror[0m[90m TS2532: [0mObject is po
+ssibly 'undefined'.
+
+[7m936[0m           const row: any = await this.dataSource.query(
+[7m   [0m [91m                                 ~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m938[0m:[93m14[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m938[0m             [instance.bizId],
+[7m   [0m [91m             ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m942[0m:[93m9[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m942[0m         default:
+[7m   [0m [91m        ~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m942[0m:[93m16[0m - [91merror[0m[90m TS1128: [0mDeclaration 
+or statement expected.
+
+[7m942[0m         default:
+[7m   [0m [91m               ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m945[0m:[93m5[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m945[0m     } catch {
+[7m   [0m [91m    ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m945[0m:[93m7[0m - [91merror[0m[90m TS1005: [0m'try' expecte
+d.
+
+[7m945[0m     } catch {
+[7m   [0m [91m      ~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m948[0m:[93m3[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m948[0m   }
+[7m   [0m [91m  ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m951[0m:[93m3[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m951[0m   private async notifySubmitter(
+[7m   [0m [91m  ~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m951[0m:[93m11[0m - [91merror[0m[90m TS1434: [0mUnexpected k
+eyword or identifier.
+
+[7m951[0m   private async notifySubmitter(
+[7m   [0m [91m          ~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m951[0m:[93m11[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'async'.
+
+[7m951[0m   private async notifySubmitter(
+[7m   [0m [91m          ~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m951[0m:[93m17[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'notifySubmitter'.
+
+[7m951[0m   private async notifySubmitter(
+[7m   [0m [91m                ~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m952[0m:[93m5[0m - [91merror[0m[90m TS2304: [0mCannot find n
+ame 'instance'.
+
+[7m952[0m     instance: SrmFlowInstance,
+[7m   [0m [91m    ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m952[0m:[93m13[0m - [91merror[0m[90m TS1005: [0m',' expected
+.
+
+[7m952[0m     instance: SrmFlowInstance,
+[7m   [0m [91m            ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m953[0m:[93m5[0m - [91merror[0m[90m TS2304: [0mCannot find n
+ame 'result'.
+
+[7m953[0m     result: 'APPROVED' | 'REJECTED',
+[7m   [0m [91m    ~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m953[0m:[93m11[0m - [91merror[0m[90m TS1005: [0m',' expected
+.
+
+[7m953[0m     result: 'APPROVED' | 'REJECTED',
+[7m   [0m [91m          ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m953[0m:[93m13[0m - [91merror[0m[90m TS2362: [0mThe left-han
+d side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+
+[7m953[0m     result: 'APPROVED' | 'REJECTED',
+[7m   [0m [91m            ~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m953[0m:[93m26[0m - [91merror[0m[90m TS2363: [0mThe right-ha
+nd side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+
+[7m953[0m     result: 'APPROVED' | 'REJECTED',
+[7m   [0m [91m                         ~~~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m954[0m:[93m5[0m - [91merror[0m[90m TS2304: [0mCannot find n
+ame 'opinion'.
+
+[7m954[0m     opinion?: string,
+[7m   [0m [91m    ~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m954[0m:[93m13[0m - [91merror[0m[90m TS1109: [0mExpression e
+xpected.
+
+[7m954[0m     opinion?: string,
+[7m   [0m [91m            ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m954[0m:[93m15[0m - [91merror[0m[90m TS2693: [0m'string' onl
+y refers to a type, but is being used as a value here.
+
+[7m954[0m     opinion?: string,
+[7m   [0m [91m              ~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m955[0m:[93m5[0m - [91merror[0m[90m TS1005: [0m';' expected.
+
+[7m955[0m   ) {
+[7m   [0m [91m    ~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m956[0m:[93m10[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m956[0m     if (!instance.submitUserId) return;
+[7m   [0m [91m         ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m957[0m:[93m19[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'result'.
+
+[7m957[0m     const title = result === 'APPROVED' ? '瀹℃壒閫氳繃' : '瀹℃壒椹冲洖';
+[7m   [0m [91m                  ~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m959[0m:[93m7[0m - [91merror[0m[90m TS2304: [0mCannot find n
+ame 'result'.
+
+[7m959[0m       result === 'APPROVED'
+[7m   [0m [91m      ~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m960[0m:[93m15[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m960[0m         ? `銆?{instance.bizNo}銆嶅凡瀹℃壒閫氳繃銆?{opinion ?? ''}`
+[7m   [0m [91m              ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m960[0m:[93m39[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'opinion'.
+
+[7m960[0m         ? `銆?{instance.bizNo}銆嶅凡瀹℃壒閫氳繃銆?{opinion ?? ''}`
+[7m   [0m [91m                                      ~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m961[0m:[93m15[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m961[0m         : `銆?{instance.bizNo}銆嶈椹冲洖锛岃淇敼鍚庨噸鏂版彁浜ゃ€?{opinion ?? ''}`;
+[7m   [0m [91m              ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m961[0m:[93m46[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'opinion'.
+
+[7m961[0m         : `銆?{instance.bizNo}銆嶈椹冲洖锛岃淇敼鍚庨噸鏂版彁浜ゃ€?{opinion ?? ''}`;
+[7m   [0m [91m                                             ~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m962[0m:[93m11[0m - [91merror[0m[90m TS2532: [0mObject is po
+ssibly 'undefined'.
+
+[7m962[0m     await this.notification.send({
+[7m   [0m [91m          ~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m963[0m:[93m15[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m963[0m       userId: instance.submitUserId,
+[7m   [0m [91m              ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m964[0m:[93m26[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m964[0m       title: `${title}锛?{instance.bizNo}`,
+[7m   [0m [91m                         ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m967[0m:[93m16[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m967[0m       bizType: instance.bizType,
+[7m   [0m [91m               ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m968[0m:[93m14[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m968[0m       bizId: instance.bizId,
+[7m   [0m [91m             ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m969[0m:[93m14[0m - [91merror[0m[90m TS2304: [0mCannot find 
+name 'instance'.
+
+[7m969[0m       bizNo: instance.bizNo,
+[7m   [0m [91m             ~~~~~~~~[0m
+[96msrc/modules/srm/flow-engine.service.ts[0m:[93m972[0m:[93m1[0m - [91merror[0m[90m TS1128: [0mDeclaration o
+r statement expected.
+
+[7m972[0m }
+[7m   [0m [91m~[0m
+[96msrc/modules/srm/import-export.service.ts[0m:[93m286[0m:[93m11[0m - [91merror[0m[90m TS2769: [0mNo overloa
+d matches this call.
+  Overload 1 of 4, '(entities: DeepPartial<SrmImportError>[], options?: SaveOptions): Promise<(DeepPartial<SrmImportErr
+or> & SrmImportError)[]>', gave the following error.
+    Argument of type 'SrmImportError[][]' is not assignable to parameter of type 'DeepPartial<SrmImportError>[]'.
+      Type 'SrmImportError[]' is not assignable to type 'DeepPartial<SrmImportError>'.
+  Overload 2 of 4, '(entity: DeepPartial<SrmImportError>, options?: SaveOptions): Promise<DeepPartial<SrmImportError> &
+ SrmImportError>', gave the following error.
+    Argument of type 'SrmImportError[][]' is not assignable to parameter of type 'DeepPartial<SrmImportError>'.
+
+[7m286[0m           errors.map((e) => this.errorRepo.create(e)),
+[7m   [0m [91m          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/modules/srm/notification-channel.service.ts[0m:[93m5[0m:[93m40[0m - [91merror[0m[90m TS2307: [0mCanno
+t find module '../modules/srm/entities/srm-notification-channel.entity' or its corresponding type declarations.
+
+[7m5[0m import { SrmNotificationChannel } from '../modules/srm/entities/srm-notification-channel.entity';
+[7m [0m [91m                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/notification-channel.service.ts[0m:[93m6[0m:[93m36[0m - [91merror[0m[90m TS2307: [0mCanno
+t find module '../modules/srm/entities/srm-notification-log.entity' or its corresponding type declarations.
+
+[7m6[0m import { SrmNotificationLog } from '../modules/srm/entities/srm-notification-log.entity';
+[7m [0m [91m                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/notification-channel.service.ts[0m:[93m7[0m:[93m25[0m - [91merror[0m[90m TS2307: [0mCanno
+t find module '../modules/system/entities/sys-user.entity' or its corresponding type declarations.
+
+[7m7[0m import { SysUser } from '../modules/system/entities/sys-user.entity';
+[7m [0m [91m                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/return.service.ts[0m:[93m352[0m:[93m7[0m - [91merror[0m[90m TS2345: [0mArgument of type '
+{ id: number; status: string[]; }' is not assignable to parameter of type 'string | number | Date | number[] | ObjectId
+ | string[] | Date[] | ObjectId[] | FindOptionsWhere<SrmPurchaseOrder> | FindOptionsWhere<...>[]'.
+  Types of property 'status' are incompatible.
+    Type 'string[]' is not assignable to type 'string | FindOperator<string>'.
+
+[7m352[0m       { id: orderId, status: ['TO_SHIP', 'PARTIAL', 'COMPLETED'] },
+[7m   [0m [91m      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/schedule.service.ts[0m:[93m2[0m:[93m38[0m - [91merror[0m[90m TS2307: [0mCannot find modul
+e '@nestjs/schedule' or its corresponding type declarations.
+
+[7m2[0m import { Cron, CronExpression } from '@nestjs/schedule';
+[7m [0m [91m                                     ~~~~~~~~~~~~~~~~~~[0m
+[96msrc/modules/srm/submit-guard.service.ts[0m:[93m170[0m:[93m68[0m - [91merror[0m[90m TS2345: [0mArgument of
+ type 'string' is not assignable to parameter of type '"REQUEST" | "ORDER"'.
+
+[7m170[0m       const result = await this.priceRuleService.checkOrderPrice?.(bizType, bizId);
+[7m   [0m [91m                                                                   ~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.controller.ts[0m:[93m74[0m:[93m67[0m - [91merror[0m[90m TS2339: [0mProper
+ty 'supplierId' does not exist on type 'LoginUser'.
+
+Found 117 error(s).
+
+[7m74[0m     return ApiResult.ok(await this.portalService.myInquiries(user.supplierId, query));
+[7m  [0m [91m                                                                  ~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.controller.ts[0m:[93m83[0m:[93m73[0m - [91merror[0m[90m TS2339: [0mProper
+ty 'supplierId' does not exist on type 'LoginUser'.
+
+[7m83[0m     return ApiResult.ok(await this.portalService.inquiryDetail(id, user.supplierId));
+[7m  [0m [91m                                                                        ~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.controller.ts[0m:[93m97[0m:[93m53[0m - [91merror[0m[90m TS2339: [0mProper
+ty 'supplierId' does not exist on type 'LoginUser'.
+
+[7m97[0m       await this.portalService.submitQuote(id, user.supplierId, body, user.userId),
+[7m  [0m [91m                                                    ~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.controller.ts[0m:[93m108[0m:[93m73[0m - [91merror[0m[90m TS2339: [0mPrope
+rty 'supplierId' does not exist on type 'LoginUser'.
+
+[7m108[0m     return ApiResult.ok(await this.portalService.withdrawQuote(id, user.supplierId));
+[7m   [0m [91m                                                                        ~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.controller.ts[0m:[93m116[0m:[93m64[0m - [91merror[0m[90m TS2339: [0mPrope
+rty 'supplierId' does not exist on type 'LoginUser'.
+
+[7m116[0m     return ApiResult.ok(await this.portalService.myOrders(user.supplierId, query));
+[7m   [0m [91m                                                               ~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.controller.ts[0m:[93m125[0m:[93m71[0m - [91merror[0m[90m TS2339: [0mPrope
+rty 'supplierId' does not exist on type 'LoginUser'.
+
+[7m125[0m     return ApiResult.ok(await this.portalService.orderDetail(id, user.supplierId));
+[7m   [0m [91m                                                                      ~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.controller.ts[0m:[93m131[0m:[93m67[0m - [91merror[0m[90m TS2339: [0mPrope
+rty 'supplierId' does not exist on type 'LoginUser'.
+
+[7m131[0m     return ApiResult.ok(await this.portalService.myContracts(user.supplierId, query));
+[7m   [0m [91m                                                                  ~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.controller.ts[0m:[93m139[0m:[93m73[0m - [91merror[0m[90m TS2339: [0mPrope
+rty 'supplierId' does not exist on type 'LoginUser'.
+
+[7m139[0m     return ApiResult.ok(await this.portalService.myReconciliations(user.supplierId, query));
+[7m   [0m [91m                                                                        ~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.controller.ts[0m:[93m153[0m:[93m14[0m - [91merror[0m[90m TS2339: [0mPrope
+rty 'supplierId' does not exist on type 'LoginUser'.
+
+[7m153[0m         user.supplierId,
+[7m   [0m [91m             ~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.service.ts[0m:[93m336[0m:[93m7[0m - [91merror[0m[90m TS2740: [0mType 'Srm
+Quote[]' is missing the following properties from type 'SrmQuote': id, quoteNo, inquiryId, inquiryNo, and 11 more.
+
+[7m336[0m       quote = await this.quoteRepo.save(
+[7m   [0m [91m      ~~~~~[0m
+[96msrc/modules/srm/supplier-portal.service.ts[0m:[93m337[0m:[93m24[0m - [91merror[0m[90m TS2769: [0mNo overl
+oad matches this call.
+  Overload 1 of 3, '(entityLikeArray: DeepPartial<SrmQuote>[]): SrmQuote[]', gave the following error.
+    Object literal may only specify known properties, and 'inquiryId' does not exist in type 'DeepPartial<SrmQuote>[]'.
+  Overload 2 of 3, '(entityLike: DeepPartial<SrmQuote>): SrmQuote', gave the following error.
+    Object literal may only specify known properties, and 'quoteSource' does not exist in type 'DeepPartial<SrmQuote>'.
+
+[7m337[0m         this.quoteRepo.create({
+[7m   [0m [91m                       ~~~~~~[0m
+
+[96msrc/modules/srm/supplier-portal.service.ts[0m:[93m350[0m:[93m9[0m - [91merror[0m[90m TS2353: [0mObject li
+teral may only specify known properties, and 'quoteTime' does not exist in type '_QueryDeepPartialEntity<SrmQuote>'.
+
+[7m350[0m         quoteTime: new Date(),
+[7m   [0m [91m        ~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.service.ts[0m:[93m352[0m:[93m48[0m - [91merror[0m[90m TS2339: [0mProperty
+ 'quoteSource' does not exist on type 'SrmQuote'.
+
+[7m352[0m         quoteSource: data.quoteSource ?? quote.quoteSource,
+[7m   [0m [91m                                               ~~~~~~~~~~~[0m
+[96msrc/modules/srm/supplier-portal.service.ts[0m:[93m360[0m:[93m7[0m - [91merror[0m[90m TS2769: [0mNo overlo
+ad matches this call.
+  Overload 1 of 4, '(entities: DeepPartial<SrmQuoteItem>[], options?: SaveOptions): Promise<(DeepPartial<SrmQuoteItem> 
+& SrmQuoteItem)[]>', gave the following error.
+    Argument of type 'SrmQuoteItem[][]' is not assignable to parameter of type 'DeepPartial<SrmQuoteItem>[]'.
+      Type 'SrmQuoteItem[]' is not assignable to type 'DeepPartial<SrmQuoteItem>'.
+  Overload 2 of 4, '(entity: DeepPartial<SrmQuoteItem>, options?: SaveOptions): Promise<DeepPartial<SrmQuoteItem> & Srm
+QuoteItem>', gave the following error.
+    Argument of type 'SrmQuoteItem[][]' is not assignable to parameter of type 'DeepPartial<SrmQuoteItem>'.
+
+[7m360[0m       snapshots.map((s) => this.quoteItemRepo.create({ ...s, quoteId: quote.id })),
+[7m   [0m [91m      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[96msrc/modules/srm/workbench.service.ts[0m:[93m150[0m:[93m18[0m - [91merror[0m[90m TS2345: [0mArgument of ty
+pe '{ source: string; group: string; groupName: string; taskId: null; instanceId: null; bizType: any; bizId: number; bi
+zNo: any; title: any; status: any; statusName: string; amount: number; nodeName: null; ... 7 more ...; actionUrl: strin
+g; }' is not assignable to parameter of type '{ source: string; group: string; groupName: string; taskId: number; insta
+nceId: number; bizType: any; bizId: number; bizNo: any; title: any; status: any; statusName: string; amount: number; no
+deName: any; ... 8 more ...; actionUrl: string; }'.
+  Property 'actionTime' is missing in type '{ source: string; group: string; groupName: string; taskId: null; instanceI
+d: null; bizType: any; bizId: number; bizNo: any; title: any; status: any; statusName: string; amount: number; nodeName
+: null; ... 7 more ...; actionUrl: string; }' but required in type '{ source: string; group: string; groupName: string;
+ taskId: number; instanceId: number; bizType: any; bizId: number; bizNo: any; title: any; status: any; statusName: stri
+ng; amount: number; nodeName: any; ... 8 more ...; actionUrl: string; }'.
+
+[7m150[0m       items.push({
+[7m   [0m [91m                 ~[0m
+[7m151[0m         source: 'BUSINESS',
+[7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[7m...[0m 
+[7m171[0m         actionUrl: this.actionUrl(r.bizType, r.bizId),
+[7m   [0m [91m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+[7m172[0m       });
+[7m   [0m [91m~~~~~~~[0m
+
+  [96msrc/modules/srm/workbench.service.ts[0m:[93m119[0m:[93m7[0m
+    [7m119[0m       actionTime: r.actionTime,
+    [7m   [0m [96m      ~~~~~~~~~~~~~~~~~~~~~~~~[0m
+    'actionTime' is declared here.
+[96msrc/modules/srm/workbench.service.ts[0m:[93m392[0m:[93m53[0m - [91merror[0m[90m TS2345: [0mArgument of ty
+pe 'Record<string, any>' is not assignable to parameter of type 'any[]'.
+  Type 'Record<string, any>' is missing the following properties from type 'any[]': length, pop, push, concat, and 29 m
+ore.
+
+[7m392[0m       const rows = await this.dataSource.query(sql, params);
+[7m   [0m [91m                                                    ~~~~~~[0m
+

@@ -1,0 +1,161 @@
+version: "3.8"
+
+# =============================================================
+# SRM 采购协同系统 · 一键部署
+#
+#   docker compose up -d
+#
+# 首次启动会自动执行 srm/init/01-schema.sql 建库建表，
+# 再由 srm-init 服务执行种子脚本写入演示数据与演示账号。
+# =============================================================
+
+services:
+  # -------------------- MySQL --------------------
+  mysql:
+    image: mysql:8.0
+    container_name: srm-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-123456}
+      MYSQL_DATABASE: ${DB_DATABASE:-srm}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-time-zone=+08:00
+      - --max_connections=500
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 初始化脚本：容器首次启动时按文件名顺序执行
+      - ./init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_PASSWORD:-123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - srm-net
+
+  # -------------------- 初始化（种子数据） --------------------
+  srm-init:
+    container_name: srm-init
+    image: mysql:8.0
+    restart: "no"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_PWD: ${DB_PASSWORD:-123456}
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_DATABASE: ${DB_DATABASE:-srm}
+    volumes:
+      - ./init:/init:ro
+      - ./seed:/seed:ro
+      - ./migrations:/migrations:ro
+    entrypoint: ["/bin/sh", "/seed/run-seed.sh"]
+    networks:
+      - srm-net
+
+  # -------------------- NestJS 业务后端 --------------------
+  nestjs:
+    build:
+      context: ./nestjs
+      dockerfile: Dockerfile
+    container_name: srm-nestjs
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      TZ: Asia/Shanghai
+      PORT: 3000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-123456}
+      DB_DATABASE: ${DB_DATABASE:-srm}
+      DB_LOGGING: "false"
+      JWT_SECRET: ${JWT_SECRET:-please-change-this-secret-in-production}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      CORS_ORIGIN: ${CORS_ORIGIN:-*}
+      COMPARE_PRICE_WEIGHT: ${COMPARE_PRICE_WEIGHT:-0.7}
+      COMPARE_DELIVERY_WEIGHT: ${COMPARE_DELIVERY_WEIGHT:-0.3}
+      LOGIN_MAX_FAIL_COUNT: ${LOGIN_MAX_FAIL_COUNT:-5}
+      LOGIN_LOCK_MINUTES: ${LOGIN_LOCK_MINUTES:-15}
+      PASSWORD_MIN_LENGTH: ${PASSWORD_MIN_LENGTH:-6}
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "${NESTJS_PORT:-3000}:3000"
+    volumes:
+      - uploads-data:/app/uploads
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3000/health',r=>process.exit(r.statusCode===200?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    networks:
+      - srm-net
+
+  # -------------------- FastAPI AI 服务 --------------------
+  fastapi:
+    build:
+      context: ./fastapi
+      dockerfile: Dockerfile
+    container_name: srm-fastapi
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      nestjs:
+        condition: service_started
+    environment:
+      TZ: Asia/Shanghai
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-123456}
+      DB_DATABASE: ${DB_DATABASE:-srm}
+      SRM_BASE_URL: http://nestjs:3000
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.deepseek.com}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-chat}
+    ports:
+      - "${FASTAPI_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health').status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    networks:
+      - srm-net
+
+  # -------------------- Vue 前端（含 Nginx） --------------------
+  vue:
+    build:
+      context: ./vue
+      dockerfile: Dockerfile
+    container_name: srm-vue
+    restart: unless-stopped
+    depends_on:
+      - nestjs
+      - fastapi
+    ports:
+      - "${VUE_PORT:-90}:90"
+    networks:
+      - srm-net
+
+volumes:
+  mysql-data:
+  uploads-data:
+
+networks:
+  srm-net:
+    driver: bridge
