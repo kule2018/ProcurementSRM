@@ -1,0 +1,47 @@
+# =============================================================
+# SRM 监控栈（可选）：Prometheus + Grafana
+#
+#   docker compose -f docker-compose.yml -f ops/docker-compose.monitor.yml up -d
+#
+# Prometheus: http://localhost:9090  （Target: nestjs:3000）
+# Grafana:    http://localhost:3001  （默认账号 admin / admin，登录后请改密码）
+# =============================================================
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: srm-prometheus
+    restart: unless-stopped
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - srm-net
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: srm-grafana
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    ports:
+      - "3001:3000"
+    networks:
+      - srm-net
+
+volumes:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  srm-net:
+    external: true
+    name: srm_srm-net

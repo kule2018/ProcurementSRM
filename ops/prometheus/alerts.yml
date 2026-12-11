@@ -1,0 +1,61 @@
+# =============================================================
+# SRM 系统 Prometheus 告警规则
+# 与 nestjs/src/common/metrics.controller.ts 暴露的指标对应
+# =============================================================
+groups:
+  - name: srm-alerts
+    rules:
+      # ---------- 服务不可用 ----------
+      - alert: SrmServiceDown
+        expr: up{job="srm-nestjs"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "SRM 业务后端不可用"
+          description: "srm-nestjs 已连续 2 分钟无法抓取指标"
+
+      # ---------- 数据库不可达 ----------
+      - alert: SrmDatabaseDown
+        expr: srm_db_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "SRM 数据库连接异常"
+          description: "业务后端连不上 MySQL，请检查数据库容器与连接配置"
+
+      # ---------- 5xx 错误率过高 ----------
+      - alert: SrmHighErrorRate
+        expr: |
+          sum(rate(srm_http_requests_total{status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(srm_http_requests_total[5m])), 0.001)
+          > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "SRM 5xx 错误率超过 5%"
+          description: "最近 5 分钟服务端错误率偏高，请查看后端日志"
+
+      # ---------- 请求量突增 ----------
+      - alert: SrmTrafficSpike
+        expr: sum(rate(srm_http_requests_total[5m])) > 100
+        for: 10m
+        labels:
+          severity: info
+        annotations:
+          summary: "SRM 请求量持续偏高"
+          description: "5 分钟平均 QPS 超过 100，请关注容量"
+
+      # ---------- 登录失败激增（暴力破解迹象） ----------
+      - alert: SrmLoginFailureSpike
+        expr: |
+          sum(rate(srm_http_requests_total{status="401"}[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "SRM 登录失败请求激增"
+          description: "可能存在暴力破解尝试，请检查 sys_login_log 与账号锁定情况"
